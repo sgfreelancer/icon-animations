@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Icon Animation Examples</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Icon Animation Examples</h1>
+    <p class="note">Hover, click, or interact with the icons below to see different animation techniques (pure CSS + small JS).</p>
+
+    <!-- SVG sprite (inline to keep this single-file-friendly) -->
+    <svg aria-hidden="true" style="display: none;">
+      <!-- Gear / settings -->
+      <symbol id="icon-gear" viewBox="0 0 24 24">
+        <path d="M12 15.5A3.5 3.5 0 1 0 12 8.5a3.5 3.5 0 0 0 0 7z"></path>
+        <path d="M19.4 13.1c.03-.34.06-.69.06-1.05 0-.36-.03-.71-.06-1.05l2.11-1.65a.5.5 0 0 0 .12-.63l-2-3.46a.5.5 0 0 0-.6-.22l-2.49 1a7.07 7.07 0 0 0-1.82-1.05l-.38-2.65A.5.5 0 0 0 12.7 2h-4a.5.5 0 0 0-.5.42l-.38 2.65c-.66.25-1.27.6-1.82 1.05l-2.49-1a.5.5 0 0 0-.6.22l-2 3.46a.5.5 0 0 0 .12.63L4.5 10c-.03.34-.06.69-.06 1.05 0 .36.03.71.06 1.05L2.39 13.75a.5.5 0 0 0-.12.63l2 3.46c.15.26.47.36.75.26l2.49-1c.55.45 1.16.8 1.82 1.05l.38 2.65c.05.28.28.42.5.42h4c.22 0 .45-.14.5-.42l.38-2.65c.66-.25 1.27-.6 1.82-1.05l2.49 1c.28.11.6 0 .75-.26l2-3.46a.5.5 0 0 0-.12-.63L19.4 13.1z"></path>
+      </symbol>
+
+      <!-- Heart (pulse / like) -->
+      <symbol id="icon-heart" viewBox="0 0 24 24">
+        <path class="heart-shape" d="M12 21s-7.5-4.8-9.2-7.2C.6 10.5 3 6 7 6c2.2 0 3.4 1 5 3 1.6-2 2.8-3 5-3 4 0 6.4 4.5 4.2 7.8C19.5 16.2 12 21 12 21z"/>
+      </symbol>
+
+      <!-- Bell with notification dot -->
+      <symbol id="icon-bell" viewBox="0 0 24 24">
+        <path d="M18 8a6 6 0 10-12 0v4l-2 2v1h16v-1l-2-2V8z"></path>
+        <path d="M13.73 21a2 2 0 01-3.46 0"></path>
+      </symbol>
+
+      <!-- Check (stroke draw) -->
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path class="check-path" d="M20 6L9 17l-5-5"></path>
+      </symbol>
+
+      <!-- Menu (hamburger -> X) -->
+      <symbol id="icon-menu" viewBox="0 0 24 24">
+        <g class="menu-lines">
+          <path class="m1" d="M3 7h18"></path>
+          <path class="m2" d="M3 12h18"></path>
+          <path class="m3" d="M3 17h18"></path>
+        </g>
+      </symbol>
+    </svg>
+
+    <section class="grid">
+      <button class="card">
+        <svg class="icon spin-on-hover" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-gear"></use></svg>
+        <div class="label">Spin (hover)</div>
+      </button>
+
+      <button class="card">
+        <svg class="icon pulse-bell" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-bell"></use></svg>
+        <span class="notif-dot"></span>
+        <div class="label">Bell + Pulse</div>
+      </button>
+
+      <button class="card heart-btn" aria-pressed="false">
+        <svg class="icon heart" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-heart"></use></svg>
+        <div class="label">Heart (click)</div>
+      </button>
+
+      <button class="card check-btn">
+        <svg class="icon check" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-check"></use></svg>
+        <div class="label">Check (draw)</div>
+      </button>
+
+      <button class="card menu-btn" aria-pressed="false">
+        <svg class="icon menu" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+        <div class="label">Menu (toggle)</div>
+      </button>
+
+      <div class="card info">
+        <p>Copy the HTML + CSS files and drop them into a static server (or open index.html in the browser). The animations are implemented with CSS keyframes + tiny JS for toggle interactions.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Heart toggle (adds 'liked' to trigger scale & fill animation)
+    document.querySelectorAll('.heart-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pressed = btn.classList.toggle('liked');
+        btn.setAttribute('aria-pressed', pressed);
+      });
+    });
+
+    // Check draw animation: add class on click to replay
+    document.querySelectorAll('.check-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const svg = btn.querySelector('.check-path');
+        btn.classList.remove('draw'); // reset
+        // force reflow to restart animation
+        void svg.offsetWidth;
+        btn.classList.add('draw');
+      });
+    });
+
+    // Menu toggle for hamburger -> X
+    document.querySelectorAll('.menu-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const open = btn.classList.toggle('open');
+        btn.setAttribute('aria-pressed', open);
+      });
+    });
+
+    // Optional: small accessibility enhancement - keyboard activation
+    document.querySelectorAll('.card').forEach(el => {
+      el.addEventListener('keyup', e => {
+        if (e.key === 'Enter' || e.key === ' ') el.click();
+      });
+    });
+  </script>
+</body>
+</html>
